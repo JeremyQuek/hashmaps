@@ -1,4 +1,4 @@
-# hashtable
+# Hashtable Implementation
 
 I wrote two hash tables in C, written to see how collision handling works up close.
 
