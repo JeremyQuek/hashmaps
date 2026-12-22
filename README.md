@@ -23,11 +23,32 @@ destroy_table(&t);
 
 The open addressing version has its own API in `hash.h` (`insert`, `get`, `delete`, `print_table`).
 
+## Ordered map
+
+There's also an ordered map (`orderedmap.h`), which is an AVL tree (`avl.c`, `avl.h`). It uses the same key/value scheme and keeps keys sorted. A plain unbalanced BST lives in `bst.c` / `bst.h`.
+
+```c
+#include "orderedmap.h"
+
+orderedmap m;
+init_avl(&m);
+
+int v = 42, out;
+insert(&m, 7, &v, sizeof(int));
+get(&m, 7, &out, sizeof(int));   // out == 42
+del(&m, 7);
+print_avl(&m);                   // prints keys in order
+
+destroy_tree(&m);
+```
+
 ## Running
 
 ```sh
 mkdir -p out
-make hash     # demo for the open addressing table
-make test     # tests for the open addressing table
+make main1    # demo for the open addressing table
+make test1    # tests for the open addressing table
+make main2    # demo for the chaining table
 make test2    # tests for the chaining table
+make main3    # demo for the ordered map (AVL)
 ```

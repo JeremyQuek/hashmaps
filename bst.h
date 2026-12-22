@@ -13,7 +13,6 @@ typedef struct {
     node_t *root;
 } bst;
 
-
 void print_bst(bst *tree);
 
 int init_bst(bst *tree);

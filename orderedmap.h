@@ -1,3 +1,3 @@
-#include "bst.h"
+#include "avl.h"
 
-typedef bst orderedmap;
+typedef avl orderedmap;
