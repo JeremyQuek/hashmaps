@@ -143,7 +143,8 @@ void print_table(hashtable_t *t) {
         if (t->slots[i].free) {
             printf("  [%zu] -\n", i);
         } else {
-            printf("  [%zu] key=%d\n", i, t->slots[i].key);
+            printf("  [%zu] key=%d val=%d\n", i, t->slots[i].key, *(int *)t->slots[i].buf);
         }
     }
+    printf("\n");
 }

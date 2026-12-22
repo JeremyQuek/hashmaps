@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include "closedhash.h"
@@ -77,4 +78,16 @@ void destroy_table(hashtable_t *t) {
         destroy_list(&t->slots[i]);
     }
     free(t->slots);
+}
+
+void print_table(hashtable_t *t) {
+    printf("cap=%zu len=%zu\n", t->cap, t->len);
+    for (size_t i=0;i<t->cap;i++) {
+        printf("  [%zu]", i);
+        for (listnode_t *n=t->slots[i].head->next;n!=t->slots[i].tail;n=n->next) {
+            printf(" -> key=%d val=%d", n->key, *(int *)n->value);
+        }
+        printf("\n");
+    }
+    printf("\n");
 }
