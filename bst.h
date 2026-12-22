@@ -14,8 +14,10 @@ typedef struct {
 } bst;
 
 
+void print_bst(bst *tree);
+
 int init_bst(bst *tree);
 int del(bst *tree, int key);
 int get(bst *tree, int key, void *buf, size_t bytes);
 int insert(bst *tree, int key, void *value, size_t bytes);
-void print_bst(bst *tree);
+void destroy_tree(bst *tree);

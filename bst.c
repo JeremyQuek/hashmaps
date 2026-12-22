@@ -164,6 +164,19 @@ int del(bst *tree, int key) {
     return 1;
 }
 
+void _dfs_free(node_t *node) {
+    if (node==NULL) return;
+    _dfs_free(node->left);
+    _dfs_free(node->right);
+
+    free(node->value);
+    free(node);
+}
+
+void destroy_tree(bst *tree) {
+    _dfs_free(tree->root);
+}
+
 void _print_inorder(node_t *n) {
     if (n==NULL) return;
     _print_inorder(n->left);
