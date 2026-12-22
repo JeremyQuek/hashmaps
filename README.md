@@ -51,4 +51,5 @@ make test1    # tests for the open addressing table
 make main2    # demo for the chaining table
 make test2    # tests for the chaining table
 make main3    # demo for the ordered map (AVL)
+make test3    # tests for the ordered map (AVL)
 ```
