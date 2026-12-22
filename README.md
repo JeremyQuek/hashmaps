@@ -45,7 +45,6 @@ destroy_tree(&m);
 ## Running
 
 ```sh
-mkdir -p out
 make main1    # demo for the open addressing table
 make test1    # tests for the open addressing table
 make main2    # demo for the chaining table
